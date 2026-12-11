@@ -540,6 +540,7 @@ export function RegistrationWizard() {
   };
 
   const selectedCount = Object.keys(selectedGames).length;
+  const allGamesClosed = games.length > 0 && games.every((g) => !g.is_open);
 
   return (
     <div
@@ -563,10 +564,17 @@ export function RegistrationWizard() {
               <Calendar className="w-3.5 h-3.5 text-amber-300" />
               Tournament: 14 December – 18 December 2026
             </span>
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Deadline: {settings.registration_deadline}
-            </span>
+            {allGamesClosed ? (
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-500/20 border border-red-400/50 text-red-200 font-bold">
+                <Lock className="w-3.5 h-3.5" />
+                Registrations Closed
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-semibold">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                Deadline: {settings.registration_deadline}
+              </span>
+            )}
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-slate-200">
               <GraduationCap className="w-3.5 h-3.5 text-amber-300" />
               Enrolled Students Only
@@ -672,6 +680,21 @@ export function RegistrationWizard() {
         {/* STEP 1: WELCOME & RULES */}
         {step === 1 && (
           <section className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+            {allGamesClosed && (
+              <div className="mb-6 rounded-2xl bg-red-50 border-2 border-red-200 p-5 text-center space-y-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold uppercase tracking-wider">
+                  <Lock className="w-3.5 h-3.5" /> Registrations Closed
+                </div>
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-red-950">
+                  Online Registrations Have Closed
+                </h2>
+                <p className="text-xs sm:text-sm text-red-800 max-w-lg mx-auto leading-relaxed">
+                  The registration deadline for <strong>{settings.event_title}</strong> has passed. Thank you to all participating teams and athletes — see you at the tournament from{' '}
+                  <strong>14 December – 18 December 2026 (12:00 PM – 5:00 PM)</strong>!
+                </p>
+              </div>
+            )}
+
             <div className="flex items-center gap-3 mb-5">
               <div className="w-9 h-9 rounded-xl bg-[#0A1226] text-amber-300 flex items-center justify-center shrink-0">
                 <Trophy className="w-5 h-5" />
@@ -779,14 +802,25 @@ export function RegistrationWizard() {
             </div>
 
             <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={() => handleNext(2)}
-                className="w-full sm:w-auto touch-manipulation inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0A1226] hover:bg-[#152244] text-amber-300 font-bold text-sm transition cursor-pointer"
-              >
-                <span>Start Registration</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+              {allGamesClosed ? (
+                <button
+                  type="button"
+                  disabled
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-200 text-slate-500 font-bold text-sm cursor-not-allowed"
+                >
+                  <Lock className="w-4 h-4" />
+                  <span>Registrations Closed</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => handleNext(2)}
+                  className="w-full sm:w-auto touch-manipulation inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0A1226] hover:bg-[#152244] text-amber-300 font-bold text-sm transition cursor-pointer"
+                >
+                  <span>Start Registration</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              )}
             </div>
           </section>
         )}
