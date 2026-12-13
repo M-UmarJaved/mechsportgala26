@@ -478,8 +478,8 @@ export function AdminPortal() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-8 pt-6">
-        {/* Clean 5-Card KPI Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-5">
+        {/* Clean 2-Card Overview Strip (No Payment Amounts on Main Page) */}
+        <div className="grid grid-cols-2 gap-3 mb-5">
           <div className="bg-white rounded-xl p-4 border border-slate-200 border-l-4 border-l-[#0A1226]">
             <div className="text-[11px] font-bold uppercase text-slate-500">Total Entries</div>
             <div className="font-display text-2xl font-bold text-slate-900">
@@ -494,34 +494,6 @@ export function AdminPortal() {
               {kpis?.totalPlayers ?? 0}
             </div>
             <div className="text-[11px] text-slate-500">Across all 11 sports</div>
-          </div>
-
-          <div className="bg-white rounded-xl p-4 border border-slate-200 border-l-4 border-l-emerald-500">
-            <div className="text-[11px] font-bold uppercase text-slate-500">Total Collected</div>
-            <div className="font-display text-xl font-bold text-emerald-700">
-              {(kpis?.totalFeesDue ?? 0).toLocaleString()} PKR
-            </div>
-            <div className="text-[11px] text-slate-500">Online UBL + Classroom Cash</div>
-          </div>
-
-          <div className="bg-white rounded-xl p-4 border border-slate-200 border-l-4 border-l-amber-500">
-            <div className="text-[11px] font-bold uppercase text-slate-500">UBL Bank Online</div>
-            <div className="font-display text-xl font-bold text-slate-900">
-              {(kpis?.jazzcashVerified ?? 0).toLocaleString()} PKR
-            </div>
-            <div className="text-[11px] text-slate-500">
-              {kpis?.jazzcashEntries ?? 0} entries ({settings?.jazzcash_title || 'Sharjil Bilal'})
-            </div>
-          </div>
-
-          <div className="bg-white rounded-xl p-4 border border-slate-200 border-l-4 border-l-purple-500 col-span-2 sm:col-span-1">
-            <div className="text-[11px] font-bold uppercase text-slate-500">Classroom Cash</div>
-            <div className="font-display text-xl font-bold text-slate-900">
-              {(kpis?.cashVerified ?? 0).toLocaleString()} PKR
-            </div>
-            <div className="text-[11px] text-slate-500">
-              {kpis?.cashEntries ?? 0} entries added by team
-            </div>
           </div>
         </div>
 
